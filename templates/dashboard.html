@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neural Auth | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes neuronPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.8;
+        }
+      }
+      @keyframes floatNeuron {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      @keyframes synapseGlow {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+      @keyframes brainPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.5));
+        }
+        50% {
+          transform: scale(1.05);
+          filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.8));
+        }
+      }
+      .neuron {
+        animation:
+          neuronPulse 4s ease-in-out infinite,
+          floatNeuron 6s ease-in-out infinite;
+      }
+      .synapse {
+        animation: synapseGlow 3s ease-in-out infinite;
+      }
+      .brain-icon {
+        animation: brainPulse 2s ease-in-out infinite;
+      }
+      .neural-glass {
+        background: rgba(139, 92, 246, 0.1);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-slate-950"
+  >
+    <!-- Neural Background -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div
+        class="absolute w-3 h-3 bg-purple-400 rounded-full neuron opacity-40"
+        style="top: 10%; left: 5%; animation-delay: 0s"
+      ></div>
+      <div
+        class="absolute w-4 h-4 bg-cyan-400 rounded-full neuron opacity-40"
+        style="top: 20%; left: 90%; animation-delay: 1s"
+      ></div>
+      <div
+        class="absolute w-2 h-2 bg-pink-400 rounded-full neuron opacity-40"
+        style="top: 70%; left: 15%; animation-delay: 0.5s"
+      ></div>
+      <div
+        class="absolute w-5 h-5 bg-violet-400 rounded-full neuron opacity-40"
+        style="top: 80%; left: 85%; animation-delay: 1.5s"
+      ></div>
+      <div
+        class="absolute w-3 h-3 bg-purple-300 rounded-full neuron opacity-40"
+        style="top: 40%; left: 50%; animation-delay: 2s"
+      ></div>
+      <div
+        class="absolute w-2 h-2 bg-cyan-300 rounded-full neuron opacity-40"
+        style="top: 55%; left: 75%; animation-delay: 0.8s"
+      ></div>
+
+      <!-- Synapse Lines -->
+      <svg class="absolute inset-0 w-full h-full">
+        <line
+          class="synapse"
+          x1="5%"
+          y1="10%"
+          x2="50%"
+          y2="40%"
+          stroke="url(#grad1)"
+          stroke-width="1"
+        />
+        <line
+          class="synapse"
+          x1="90%"
+          y1="20%"
+          x2="50%"
+          y2="40%"
+          stroke="url(#grad1)"
+          stroke-width="1"
+          style="animation-delay: 0.5s"
+        />
+        <line
+          class="synapse"
+          x1="50%"
+          y1="40%"
+          x2="15%"
+          y2="70%"
+          stroke="url(#grad1)"
+          stroke-width="1"
+          style="animation-delay: 1s"
+        />
+        <line
+          class="synapse"
+          x1="50%"
+          y1="40%"
+          x2="85%"
+          y2="80%"
+          stroke="url(#grad1)"
+          stroke-width="1"
+          style="animation-delay: 1.5s"
+        />
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color: #a855f7; stop-opacity: 0.3" />
+            <stop
+              offset="100%"
+              style="stop-color: #06b6d4; stop-opacity: 0.3"
+            />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 neural-glass border-b border-purple-500/20">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-full neural-glass flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-purple-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                />
+              </svg>
+            </div>
+            <span
+              class="text-xl font-bold bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent"
+            >
+              Neural Link
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="hidden md:flex items-center gap-2 text-purple-300/80">
+              <div
+                class="w-2 h-2 rounded-full bg-green-400 animate-pulse"
+              ></div>
+              <span class="text-sm">{{.User}}</span>
+            </div>
+            <form action="/logout" method="POST">
+              <button
+                type="submit"
+                class="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 hover:bg-red-500/30 hover:border-red-500/50 transition-all duration-300"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                  />
+                </svg>
+                Disconnect
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      class="relative z-10 flex items-center justify-center min-h-[calc(100vh-80px)] p-4"
+    >
+      <div class="text-center">
+        <!-- Brain Icon -->
+        <div class="brain-icon mb-8 inline-block">
+          <svg
+            class="w-32 h-32 text-purple-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="0.5"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+            />
+          </svg>
+        </div>
+
+        <h1
+          class="text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent mb-4"
+        >
+          Neural Link Established
+        </h1>
+        <p class="text-purple-300/60 text-lg max-w-md mx-auto">
+          Your synaptic connection is active. Neural pathways synchronized.
+        </p>
+
+        <!-- Status Indicators -->
+        <div class="mt-12 flex justify-center gap-8">
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-2xl neural-glass flex items-center justify-center mb-2 mx-auto"
+            >
+              <div
+                class="w-3 h-3 rounded-full bg-green-400 animate-pulse"
+              ></div>
+            </div>
+            <span class="text-purple-300/60 text-sm">Connected</span>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-2xl neural-glass flex items-center justify-center mb-2 mx-auto"
+            >
+              <svg
+                class="w-8 h-8 text-cyan-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <span class="text-purple-300/60 text-sm">Secured</span>
+          </div>
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-2xl neural-glass flex items-center justify-center mb-2 mx-auto"
+            >
+              <svg
+                class="w-8 h-8 text-pink-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <span class="text-purple-300/60 text-sm">Active</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

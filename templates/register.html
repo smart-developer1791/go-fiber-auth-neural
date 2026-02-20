@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neural Auth | Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <style>
+      @keyframes neuronPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        50% {
+          transform: scale(1.3);
+          opacity: 1;
+        }
+      }
+      @keyframes synapseFlow {
+        0% {
+          stroke-dashoffset: 100;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes floatNeuron {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        33% {
+          transform: translateY(-15px) rotate(5deg);
+        }
+        66% {
+          transform: translateY(10px) rotate(-5deg);
+        }
+      }
+      @keyframes dendritePulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.1);
+        }
+      }
+      @keyframes dnaHelix {
+        0% {
+          transform: rotateY(0deg);
+        }
+        100% {
+          transform: rotateY(360deg);
+        }
+      }
+      @keyframes pulseRing {
+        0% {
+          transform: scale(0.8);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+      .neuron {
+        animation:
+          neuronPulse 3s ease-in-out infinite,
+          floatNeuron 8s ease-in-out infinite;
+      }
+      .synapse-line {
+        stroke-dasharray: 100;
+        animation: synapseFlow 2s linear infinite;
+      }
+      .dendrite {
+        animation: dendritePulse 4s ease-in-out infinite;
+      }
+      .dna-strand {
+        animation: dnaHelix 10s linear infinite;
+        transform-style: preserve-3d;
+      }
+      .pulse-ring {
+        animation: pulseRing 2s ease-out infinite;
+      }
+      .neural-glass {
+        background: rgba(6, 182, 212, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(6, 182, 212, 0.25);
+      }
+      .neural-input {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(6, 182, 212, 0.35);
+        transition: all 0.3s ease;
+      }
+      .neural-input:focus {
+        border-color: #06b6d4;
+        box-shadow:
+          0 0 20px rgba(6, 182, 212, 0.4),
+          inset 0 0 20px rgba(6, 182, 212, 0.1);
+      }
+      .neural-input.valid {
+        border-color: #10b981;
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+      }
+      .neural-input.invalid {
+        border-color: #ef4444;
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+      }
+      .neural-btn {
+        background: linear-gradient(
+          135deg,
+          #06b6d4 0%,
+          #8b5cf6 50%,
+          #ec4899 100%
+        );
+        background-size: 200% 200%;
+        transition: all 0.4s ease;
+      }
+      .neural-btn:hover {
+        background-position: 100% 0;
+        box-shadow:
+          0 0 30px rgba(6, 182, 212, 0.5),
+          0 0 60px rgba(139, 92, 246, 0.3);
+        transform: translateY(-2px);
+      }
+      .strength-bar {
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-950 via-cyan-950 to-slate-950 flex items-center justify-center p-4 overflow-x-hidden"
+  >
+    <!-- Neural Network Background -->
+    <div class="fixed inset-0 pointer-events-none" id="neural-network">
+      <svg class="w-full h-full" id="neural-svg">
+        <defs>
+          <radialGradient id="neuronGradientCyan" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color: #06b6d4; stop-opacity: 1" />
+            <stop
+              offset="100%"
+              style="stop-color: #0891b2; stop-opacity: 0.3"
+            />
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Synapse Connections -->
+        <g
+          class="synapses"
+          stroke="url(#neuronGradientCyan)"
+          stroke-width="1"
+          fill="none"
+          opacity="0.35"
+        >
+          <path
+            class="synapse-line"
+            d="M80,120 Q180,60 320,140"
+            style="animation-delay: 0s"
+          />
+          <path
+            class="synapse-line"
+            d="M180,220 Q280,320 420,260"
+            style="animation-delay: 0.5s"
+          />
+          <path
+            class="synapse-line"
+            d="M520,120 Q620,200 780,160"
+            style="animation-delay: 1s"
+          />
+          <path
+            class="synapse-line"
+            d="M220,420 Q370,360 520,460"
+            style="animation-delay: 1.5s"
+          />
+          <path
+            class="synapse-line"
+            d="M720,320 Q820,420 920,360"
+            style="animation-delay: 2s"
+          />
+          <path
+            class="synapse-line"
+            d="M60,520 Q160,460 320,560"
+            style="animation-delay: 0.3s"
+          />
+          <path
+            class="synapse-line"
+            d="M620,520 Q720,570 870,500"
+            style="animation-delay: 0.8s"
+          />
+        </g>
+
+        <!-- Neurons -->
+        <g filter="url(#glow)">
+          <circle
+            class="neuron"
+            cx="80"
+            cy="120"
+            r="9"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 0s"
+          />
+          <circle
+            class="neuron"
+            cx="320"
+            cy="140"
+            r="13"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 0.5s"
+          />
+          <circle
+            class="neuron"
+            cx="180"
+            cy="220"
+            r="7"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 1s"
+          />
+          <circle
+            class="neuron"
+            cx="520"
+            cy="120"
+            r="11"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 1.5s"
+          />
+          <circle
+            class="neuron"
+            cx="780"
+            cy="160"
+            r="8"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 2s"
+          />
+          <circle
+            class="neuron"
+            cx="420"
+            cy="260"
+            r="15"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 0.3s"
+          />
+          <circle
+            class="neuron"
+            cx="220"
+            cy="420"
+            r="8"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 0.8s"
+          />
+          <circle
+            class="neuron"
+            cx="520"
+            cy="460"
+            r="12"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 1.2s"
+          />
+          <circle
+            class="neuron"
+            cx="720"
+            cy="320"
+            r="10"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 0.6s"
+          />
+          <circle
+            class="neuron"
+            cx="920"
+            cy="360"
+            r="14"
+            fill="url(#neuronGradientCyan)"
+            style="animation-delay: 1.8s"
+          />
+        </g>
+
+        <!-- Dendrites -->
+        <g class="dendrites" opacity="0.25">
+          <circle
+            class="dendrite"
+            cx="320"
+            cy="140"
+            r="32"
+            fill="none"
+            stroke="#06b6d4"
+            stroke-width="0.5"
+            style="animation-delay: 0.2s"
+          />
+          <circle
+            class="dendrite"
+            cx="420"
+            cy="260"
+            r="40"
+            fill="none"
+            stroke="#8b5cf6"
+            stroke-width="0.5"
+            style="animation-delay: 0.7s"
+          />
+          <circle
+            class="dendrite"
+            cx="720"
+            cy="320"
+            r="30"
+            fill="none"
+            stroke="#06b6d4"
+            stroke-width="0.5"
+            style="animation-delay: 1.3s"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div
+        class="absolute w-2 h-2 bg-cyan-400 rounded-full neuron"
+        style="top: 15%; left: 20%; animation-delay: 0.3s"
+      ></div>
+      <div
+        class="absolute w-3 h-3 bg-purple-400 rounded-full neuron"
+        style="top: 55%; left: 85%; animation-delay: 1s"
+      ></div>
+      <div
+        class="absolute w-2 h-2 bg-pink-400 rounded-full neuron"
+        style="top: 85%; left: 30%; animation-delay: 0.6s"
+      ></div>
+      <div
+        class="absolute w-4 h-4 bg-cyan-300 rounded-full neuron"
+        style="top: 25%; left: 75%; animation-delay: 1.4s"
+      ></div>
+      <div
+        class="absolute w-2 h-2 bg-violet-400 rounded-full neuron"
+        style="top: 70%; left: 55%; animation-delay: 0.2s"
+      ></div>
+    </div>
+
+    <!-- Register Form -->
+    <div class="relative z-10 w-full max-w-md" x-data="registerForm()">
+      <!-- Neural Title -->
+      <div class="text-center mb-8">
+        <div
+          class="inline-flex items-center justify-center w-20 h-20 mb-4 rounded-full neural-glass relative"
+        >
+          <div
+            class="absolute inset-0 rounded-full pulse-ring bg-cyan-500/20"
+          ></div>
+          <svg
+            class="w-10 h-10 text-cyan-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+            />
+          </svg>
+        </div>
+        <h1
+          class="text-3xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
+        >
+          Neural Genesis
+        </h1>
+        <p class="text-cyan-300/60 mt-2">Create new neural pathway</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="neural-glass rounded-3xl p-8 shadow-2xl shadow-cyan-500/20">
+        <!-- Global Error -->
+        <div
+          x-show="globalError"
+          x-transition
+          class="mb-6 p-4 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-sm text-center"
+        >
+          <span x-text="globalError"></span>
+        </div>
+
+        <form @submit.prevent="submitRegister" class="space-y-5">
+          <!-- Email Field -->
+          <div class="space-y-2">
+            <label
+              class="text-cyan-300 text-sm font-medium flex items-center gap-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              Neural Address
+            </label>
+            <div class="relative">
+              <input
+                type="email"
+                x-model="email"
+                @input.debounce.500ms="validateEmail"
+                :class="{
+                                   'valid': emailValid === true,
+                                   'invalid': emailValid === false
+                               }"
+                class="neural-input w-full px-4 py-3 rounded-xl text-white placeholder-cyan-400/50 focus:outline-none pr-10"
+                placeholder="your@email.com"
+              />
+              <div class="absolute right-3 top-1/2 -translate-y-1/2">
+                <svg
+                  x-show="emailValid === true"
+                  class="w-5 h-5 text-green-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <svg
+                  x-show="emailValid === false"
+                  class="w-5 h-5 text-red-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+                <svg
+                  x-show="emailChecking"
+                  class="w-5 h-5 text-cyan-400 animate-spin"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    class="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    stroke-width="4"
+                  ></circle>
+                  <path
+                    class="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+            <p
+              x-show="emailMessage"
+              x-text="emailMessage"
+              :class="emailValid ? 'text-green-400' : 'text-red-400'"
+              class="text-xs mt-1"
+              x-transition
+            ></p>
+          </div>
+
+          <!-- Password Field -->
+          <div class="space-y-2">
+            <label
+              class="text-cyan-300 text-sm font-medium flex items-center gap-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+              Neural Key
+            </label>
+            <div class="relative">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                x-model="password"
+                @input.debounce.300ms="validatePassword"
+                :class="{
+                                   'valid': passwordStrength >= 3,
+                                   'invalid': password && passwordStrength < 3
+                               }"
+                class="neural-input w-full px-4 py-3 rounded-xl text-white placeholder-cyan-400/50 focus:outline-none pr-12"
+                placeholder="Create neural key"
+              />
+              <button
+                type="button"
+                @click="showPassword = !showPassword"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-cyan-400 hover:text-cyan-300 transition-colors"
+              >
+                <svg
+                  x-show="!showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                <svg
+                  x-show="showPassword"
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Password Strength -->
+            <div x-show="password" class="space-y-2" x-transition>
+              <div class="flex gap-1 h-1.5">
+                <template x-for="i in 5" :key="i">
+                  <div
+                    class="strength-bar flex-1 rounded-full"
+                    :class="{
+                                         'bg-red-500': i <= passwordStrength && passwordStrength === 1,
+                                         'bg-orange-500': i <= passwordStrength && passwordStrength === 2,
+                                         'bg-yellow-500': i <= passwordStrength && passwordStrength === 3,
+                                         'bg-green-500': i <= passwordStrength && passwordStrength === 4,
+                                         'bg-cyan-400': i <= passwordStrength && passwordStrength === 5,
+                                         'bg-slate-700': i > passwordStrength
+                                     }"
+                  ></div>
+                </template>
+              </div>
+              <p
+                x-text="passwordMessage"
+                :class="{
+                               'text-red-400': passwordStrength === 1,
+                               'text-orange-400': passwordStrength === 2,
+                               'text-yellow-400': passwordStrength === 3,
+                               'text-green-400': passwordStrength === 4,
+                               'text-cyan-400': passwordStrength === 5
+                           }"
+                class="text-xs"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="space-y-2">
+            <label
+              class="text-cyan-300 text-sm font-medium flex items-center gap-2"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+              Confirm Neural Key
+            </label>
+            <div class="relative">
+              <input
+                :type="showPassword ? 'text' : 'password'"
+                x-model="confirmPassword"
+                :class="{
+                                   'valid': confirmPassword && password === confirmPassword,
+                                   'invalid': confirmPassword && password !== confirmPassword
+                               }"
+                class="neural-input w-full px-4 py-3 rounded-xl text-white placeholder-cyan-400/50 focus:outline-none pr-10"
+                placeholder="Re-enter neural key"
+              />
+              <div class="absolute right-3 top-1/2 -translate-y-1/2">
+                <svg
+                  x-show="confirmPassword && password === confirmPassword"
+                  class="w-5 h-5 text-green-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <svg
+                  x-show="confirmPassword && password !== confirmPassword"
+                  class="w-5 h-5 text-red-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </div>
+            </div>
+            <p
+              x-show="confirmPassword && password !== confirmPassword"
+              class="text-red-400 text-xs mt-1"
+              x-transition
+            >
+              Synaptic patterns don't match
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            :disabled="loading || !canSubmit"
+            class="neural-btn w-full py-4 rounded-xl text-white font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden mt-6"
+          >
+            <span
+              x-show="!loading"
+              class="flex items-center justify-center gap-2"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                />
+              </svg>
+              Initialize Neural Pathway
+            </span>
+            <span
+              x-show="loading"
+              class="flex items-center justify-center gap-2"
+            >
+              <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                <circle
+                  class="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                ></circle>
+                <path
+                  class="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                ></path>
+              </svg>
+              Creating Pathways...
+            </span>
+          </button>
+        </form>
+
+        <!-- Login Link -->
+        <div class="mt-6 text-center">
+          <span class="text-cyan-300/60">Neural link exists?</span>
+          <a
+            href="/login"
+            class="ml-2 text-cyan-400 hover:text-purple-400 transition-colors font-medium"
+          >
+            ← Establish Link
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function registerForm() {
+        return {
+          email: "",
+          password: "",
+          confirmPassword: "",
+          showPassword: false,
+          loading: false,
+          globalError: "",
+
+          emailValid: null,
+          emailMessage: "",
+          emailChecking: false,
+
+          passwordStrength: 0,
+          passwordMessage: "",
+
+          get canSubmit() {
+            return (
+              this.emailValid === true &&
+              this.passwordStrength >= 3 &&
+              this.password === this.confirmPassword &&
+              this.confirmPassword !== ""
+            );
+          },
+
+          async validateEmail() {
+            if (!this.email) {
+              this.emailValid = null;
+              this.emailMessage = "";
+              return;
+            }
+
+            this.emailChecking = true;
+
+            try {
+              const formData = new FormData();
+              formData.append("email", this.email);
+
+              const response = await fetch("/validate/email", {
+                method: "POST",
+                body: formData,
+              });
+
+              const data = await response.json();
+              this.emailValid = data.valid;
+              this.emailMessage = data.message;
+            } catch (error) {
+              this.emailValid = null;
+              this.emailMessage = "";
+            } finally {
+              this.emailChecking = false;
+            }
+          },
+
+          async validatePassword() {
+            if (!this.password) {
+              this.passwordStrength = 0;
+              this.passwordMessage = "";
+              return;
+            }
+
+            try {
+              const formData = new FormData();
+              formData.append("password", this.password);
+
+              const response = await fetch("/validate/password", {
+                method: "POST",
+                body: formData,
+              });
+
+              const data = await response.json();
+              this.passwordStrength = data.strength;
+              this.passwordMessage = data.message;
+            } catch (error) {
+              this.passwordStrength = 0;
+            }
+          },
+
+          async submitRegister() {
+            this.loading = true;
+            this.globalError = "";
+
+            try {
+              const formData = new FormData();
+              formData.append("email", this.email);
+              formData.append("password", this.password);
+              formData.append("confirm_password", this.confirmPassword);
+
+              const response = await fetch("/register", {
+                method: "POST",
+                body: formData,
+              });
+
+              const data = await response.json();
+
+              if (data.success) {
+                window.location.href = "/dashboard";
+              } else {
+                if (data.errors) {
+                  if (data.errors.email) {
+                    this.emailValid = false;
+                    this.emailMessage = data.errors.email;
+                  }
+                }
+                if (data.message) {
+                  this.globalError = data.message;
+                }
+              }
+            } catch (error) {
+              this.globalError = "Neural pathway creation failed. Try again.";
+            } finally {
+              this.loading = false;
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
